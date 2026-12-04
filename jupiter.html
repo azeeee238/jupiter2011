@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JUPITER GPT // PROTOCOLE 2011</title>
+    <title>RAPPORT CLASSIFIÉ // INCIDENT JUPITER 2011</title>
     <style>
         * {
             margin: 0;
@@ -13,40 +13,34 @@
         }
 
         body {
-            background-color: #070312;
-            color: #e9d8fd;
+            background-color: #030305;
+            color: #00ff66;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            background-image: radial-gradient(circle at top, #1b0a3c 0%, #070312 80%);
         }
 
         header {
-            background-color: rgba(13, 6, 32, 0.9);
-            border-bottom: 2px solid #b829ff;
+            background-color: #08080c;
+            border-bottom: 2px solid #ff003c;
             padding: 15px 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 0 15px rgba(184, 41, 255, 0.3);
         }
 
-        .jupiter-logo {
-            font-size: 1.5rem;
+        .logo-secu {
+            font-size: 1.3rem;
             font-weight: bold;
-            color: #f5b700;
-            text-shadow: 0 0 10px rgba(245, 183, 0, 0.7);
+            color: #ff003c;
+            text-shadow: 0 0 8px rgba(255, 0, 60, 0.6);
             letter-spacing: 2px;
-        }
-
-        .jupiter-logo span {
-            color: #b829ff;
         }
 
         .back-btn {
             background: transparent;
-            border: 1px solid #f5b700;
-            color: #f5b700;
+            border: 1px solid #ff003c;
+            color: #ff003c;
             padding: 8px 16px;
             text-decoration: none;
             font-weight: bold;
@@ -55,8 +49,8 @@
         }
 
         .back-btn:hover {
-            background: #f5b700;
-            color: #070312;
+            background: #ff003c;
+            color: #030305;
         }
 
         .terminal-box {
@@ -64,20 +58,30 @@
             max-width: 900px;
             width: 95%;
             margin: 25px auto;
-            background-color: rgba(12, 6, 28, 0.85);
-            border: 1px solid #4c1d95;
-            border-radius: 8px;
+            background-color: #060609;
+            border: 1px solid #ff003c;
+            border-radius: 6px;
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            box-shadow: 0 0 25px rgba(184, 41, 255, 0.15);
+            box-shadow: 0 0 20px rgba(255, 0, 60, 0.15);
+        }
+
+        .warning-banner {
+            background-color: #26050b;
+            color: #ff4d6d;
+            padding: 12px 20px;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #ff003c;
+            font-weight: bold;
+            text-transform: uppercase;
         }
 
         .messages-area {
             flex: 1;
             padding: 20px;
             overflow-y: auto;
-            max-height: 65vh;
+            max-height: 60vh;
             display: flex;
             flex-direction: column;
             gap: 16px;
@@ -85,66 +89,67 @@
 
         .msg {
             padding: 14px 18px;
-            border-radius: 5px;
-            max-width: 88%;
+            border-radius: 4px;
+            max-width: 90%;
             line-height: 1.6;
             white-space: pre-line;
         }
 
         .msg-user {
             align-self: flex-end;
-            background-color: #1e1136;
-            border-right: 3px solid #f5b700;
-            color: #f5b700;
+            background-color: #0d1a12;
+            border-right: 3px solid #00ff66;
+            color: #00ff66;
         }
 
         .msg-error {
             align-self: flex-start;
-            background-color: #2b070e;
-            border-left: 4px solid #ff2a55;
+            background-color: #1f0408;
+            border-left: 4px solid #ff003c;
             color: #ff4d6d;
             font-weight: bold;
-            animation: glitch 0.3s ease-in-out;
         }
 
-        .msg-myth {
+        .msg-classified {
             align-self: flex-start;
-            background-color: #14082b;
-            border-left: 4px solid #b829ff;
-            color: #e9d8fd;
+            background-color: #0a0e14;
+            border-left: 4px solid #00ff66;
+            color: #c9d1d9;
         }
 
-        .myth-title {
-            color: #f5b700;
+        .dossier-title {
+            color: #00ff66;
             font-weight: bold;
             text-transform: uppercase;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
             display: block;
+            border-bottom: 1px dashed #30363d;
+            padding-bottom: 4px;
         }
 
         .input-bar {
             display: flex;
             padding: 12px;
-            background-color: #0b051a;
-            border-top: 1px solid #4c1d95;
+            background-color: #08080c;
+            border-top: 1px solid #ff003c;
         }
 
         .input-bar input {
             flex: 1;
-            background-color: #070312;
-            border: 1px solid #6d28d9;
-            color: #f5b700;
+            background-color: #030305;
+            border: 1px solid #30363d;
+            color: #00ff66;
             padding: 12px;
             font-size: 1rem;
             outline: none;
         }
 
         .input-bar input:focus {
-            border-color: #f5b700;
+            border-color: #00ff66;
         }
 
         .input-bar button {
-            background: linear-gradient(45deg, #9333ea, #b829ff);
+            background-color: #ff003c;
             color: white;
             border: none;
             padding: 0 25px;
@@ -154,64 +159,68 @@
         }
 
         .input-bar button:hover {
-            opacity: 0.9;
-        }
-
-        @keyframes glitch {
-            0% { transform: translateX(0); }
-            25% { transform: translateX(-4px); }
-            50% { transform: translateX(4px); }
-            75% { transform: translateX(-2px); }
-            100% { transform: translateX(0); }
+            background-color: #d90429;
         }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="jupiter-logo">JUPITER<span>-GPT</span> // 2011</div>
-        <a href="index.html" class="back-btn">← Retour Portail</a>
+        <div class="logo-secu">ARCHIVES NATIONALES // ACCÈS RESTREINT</div>
+        <a href="index.html" class="back-btn">← Quitter le terminal</a>
     </header>
 
     <div class="terminal-box">
+        <div class="warning-banner">
+            ⚠️ ATTENTION : INCIDENT JUPITER 2011 - SECRET DÉFENSE - NE PAS DIVULGUER AU PUBLIC
+        </div>
+
         <div class="messages-area" id="jupiter-chat">
-            <div class="msg msg-myth">
-                <span class="myth-title">[SYSTÈME JUPITER-GPT INITIALISÉ]</span>
-                Bienvenue dans l'archive interdite de la génération 2011.
-                Tape n'importe quelle requête ou mot-clé pour forcer le décryptage des dossiers cachés de Jupiter 2011...
+            <div class="msg msg-classified">
+                <span class="dossier-title">[SYSTÈME DE SÉCURITÉ ENGAGÉ]</span>
+                Terminal sécurisé opérationnel. Entrez un nom de code (ex: <strong>Enzo</strong>, <strong>Speed</strong>, <strong>KSO</strong>, <strong>Craft</strong>, <strong>Jobarzi</strong>, <strong>Mathéo</strong>) pour déclassifier les fiches d'intervention liées à l'incident de Jupiter en 2011.
             </div>
         </div>
 
         <div class="input-bar">
-            <input type="text" id="jupiter-input" placeholder="Interroger les archives Jupiter 2011..." onkeypress="checkKey(event)">
-            <button onclick="lancerRequete()">DÉCRYPTER</button>
+            <input type="text" id="jupiter-input" placeholder="Entrez un nom d'agent / sujet..." onkeypress="checkKey(event)">
+            <button onclick="lancerRequete()">ACCÉDER</button>
         </div>
     </div>
 
     <script>
-        // Base des mythes et légendes urbaines autour de la tendance "Jupiter 2011"
-        const archivesJupiter2011 = [
-            `[DOSSIER #01 - L'ALIGNEMENT DE 2011]
-• Phénomène : Selon le mythe numérique "Jupiter 2011", une anomalie magnétique survenue à l'automne 2011 aurait créé une faille temporelle sur les premiers serveurs web.
-• Légende : Ceux nés sous le signe de Jupiter en 2011 posséderaient une fréquence cérébrale synchronisée avec les ondes radio de la géante gazeuse (le fameux "chant de Jupiter" enregistré par la sonde Voyager).
-• Statut : Données classifiées / Légende urbaine virale.`,
+        // Base de données top-secret avec les profils demandés
+        const dossiersSecrets = {
+            "enzo": `📂 DOSSIER CLASSIFIÉ #01 // SUJET : ENZO
+• Statut de l'incident : Impliqué direct dans l'anomalie magnétique de Jupiter (2011).
+• Rapport d'activité : A coordonné les connexions réseau d'urgence lors de la surcharge des serveurs. Fichiers cryptés récupérés avec succès. Niveau d'alerte : Maximum.`,
 
-            `[DOSSIER #02 - LE SIGNAL DE LA GRANDE TACHE ROUGE]
-• Phénomène : La tendance TikTok/Internet raconte qu'en 2011, la sonde Juno a été lancée vers Jupiter et aurait intercepté un code binaire répétitif.
-• Le Mythe : La "Génération Jupiter 2011" est décrite dans les creepypastas comme un groupe d'élus capables de décoder les fréquences cosmiques et les bugs de la matrice.
-• Effet secondaire signalé : Déjà-vu constants et intuition hors norme.`,
+            "speed": `📂 DOSSIER CLASSIFIÉ #02 // SUJET : SPEED
+• Statut de l'incident : Unité d'intervention rapide post-2011.
+• Rapport d'activité : Chargé de tester la résistance des pare-feux face aux ondes de choc gravitationnelles. A détecté la première brèche dans le système de communication.`,
 
-            `[DOSSIER #03 - LE PROTOCOLE JUPITER-X (2011)]
-• Phénomène : D'après les théories de l'internet parallèle, un programme secret nommé "Projet Jupiter" aurait été lancé en 2011 pour cartographier les esprits les plus rapides.
-• Détail du mythe : Chaque recherche effectuée déclenche une erreur 404 de couverture avant de révéler les coordonnées stellaires de la planète géante.
-• Niveau de menace : Mystique / Phénomène viral.`,
+            "kso": `📂 DOSSIER CLASSIFIÉ #03 // SUJET : KSO
+• Statut de l'incident : Expert en décryptage de protocoles obscurs.
+• Rapport d'activité : A analysé les fragments de code corrompus pendant l'incident de Jupiter 2011. A permis de stabiliser le flux de données avant la coupure générale.`,
 
-            `[DOSSIER #04 - L'EFFET GRAVITATIONNEL 2011]
-• Phénomène : Jupiter agit comme un bouclier cosmique qui dévie les astéroïdes. Dans le folklore "Jupiter 2011", les personnes liées à cette année sont considérées comme des "aimants à énergie".
-• Archive récupérée : "Quand Jupiter s'aligne avec 2011, les serveurs saturent et l'erreur 404 devient une porte d'entrée."`
+            "craft": `📂 DOSSIER CLASSIFIÉ #04 // SUJET : CRAFT
+• Statut de l'incident : Architecte de systèmes isolés.
+• Rapport d'activité : A mis en place les zones de confinement virtuel pour empêcher la propagation de l'anomalie vers les serveurs civils.`,
+
+            "jobarzi": `📂 DOSSIER CLASSIFIÉ #05 // SUJET : JOBARZI
+• Statut de l'incident : Analyste de terrain.
+• Rapport d'activité : A intercepté les signaux radio anormaux émis depuis la haute atmosphère au moment de l'incident. Dossier strictement confidentiel.`,
+
+            "mathéo": `📂 DOSSIER CLASSIFIÉ #06 // SUJET : MATHÉO
+• Statut de l'incident : Spécialiste en contre-mesures numériques.
+• Rapport d'activité : A géré le protocole d'effacement des traces après la panne de 2011 pour éviter toute fuite médiatique.`
+        };
+
+        const reponsesGeneriques = [
+            "⚠️ ERREUR 404 : Sujet non répertorié ou niveau d'habilitation insuffisant pour ce nom.",
+            "Accès refusé. Essayez l'un des sujets autorisés : Enzo, Speed, KSO, Craft, Jobarzi ou Mathéo.",
+            "Analyse du registre de l'incident 2011... Aucune correspondance trouvée pour cette entrée."
         ];
-
-        let indexMythe = 0;
 
         function lancerRequete() {
             const input = document.getElementById("jupiter-input");
@@ -220,37 +229,37 @@
 
             const chat = document.getElementById("jupiter-chat");
 
-            // 1. Afficher la requête de l'utilisateur
+            // Affichage de la requête
             const userMsg = document.createElement("div");
             userMsg.className = "msg msg-user";
-            userMsg.textContent = `[REQUÊTE] > ${texte}`;
+            userMsg.textContent = `[REQUÊTE UTILISATEUR] > ${texte}`;
             chat.appendChild(userMsg);
 
             input.value = "";
             chat.scrollTop = chat.scrollHeight;
 
-            // 2. Afficher d'abord l'ERREUR 404
-            setTimeout(() => {
-                const errMsg = document.createElement("div");
-                errMsg.className = "msg msg-error";
-                errMsg.textContent = `⚠️ ERREUR 404 : Impossible de trouver "${texte}" sur les serveurs standards...\n[BYPASS EN COURS] -> Extraction forcée des archives Jupiter 2011...`;
-                chat.appendChild(errMsg);
-                chat.scrollTop = chat.scrollHeight;
-            }, 400);
+            const cle = texte.toLowerCase();
 
-            // 3. Afficher juste après les infos des mythes Jupiter 2011
-            setTimeout(() => {
-                const mythMsg = document.createElement("div");
-                mythMsg.className = "msg msg-myth";
-                
-                // On fait tourner les dossiers de mythes un par un
-                const dossier = archivesJupiter2011[indexMythe];
-                indexMythe = (indexMythe + 1) % archivesJupiter2011.length;
-
-                mythMsg.innerHTML = `<span class="myth-title">🔓 ACCÈS DÉVERROUILLÉ // JUPITER 2011</span>${dossier}`;
-                chat.appendChild(mythMsg);
-                chat.scrollTop = chat.scrollHeight;
-            }, 1300);
+            // Vérification si le nom fait partie de la liste top-secret
+            if (dossiersSecrets[cle]) {
+                setTimeout(() => {
+                    const docMsg = document.createElement("div");
+                    docMsg.className = "msg msg-classified";
+                    docMsg.innerHTML = dossiersSecrets[cle];
+                    chat.appendChild(docMsg);
+                    chat.scrollTop = chat.scrollHeight;
+                }, 500);
+            } else {
+                // Fausse erreur 404 si le nom n'est pas dedans
+                setTimeout(() => {
+                    const errMsg = document.createElement("div");
+                    errMsg.className = "msg msg-error";
+                    const hasard = reponsesGeneriques[Math.floor(Math.random() * reponsesGeneriques.length)];
+                    errMsg.textContent = hasard;
+                    chat.appendChild(errMsg);
+                    chat.scrollTop = chat.scrollHeight;
+                }, 400);
+            }
         }
 
         function checkKey(event) {
